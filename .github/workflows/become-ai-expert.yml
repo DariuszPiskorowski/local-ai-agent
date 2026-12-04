@@ -1,0 +1,71 @@
+name: Become an AI Expert
+run-name: Vibe Coding - Become an AI Expert
+
+on:
+  push:
+    branches:
+      - linkedin-banner-vibe-code-2026
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  start_task:
+    name: Start a Simple Task
+    runs-on: ubuntu-latest
+    steps:
+      - name: The five-minute plan
+        run: echo 'Just one simple task. What could possibly go wrong?'
+
+  summon_ai:
+    name: Summon AI
+    needs: start_task
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summoning
+        run: echo 'Oh mighty AI, please do the thing.'
+
+  vibe_code:
+    name: Vibe Code
+    needs: summon_ai
+    runs-on: ubuntu-latest
+    steps:
+      - name: Maximum vibes
+        run: echo 'Code quality measured in vibes. Confidence at 100%.'
+
+  trust_process:
+    name: Trust the Process
+    needs: vibe_code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Unreasonable optimism
+        run: echo 'No further questions. Surely this is fine.'
+
+  break_everything:
+    name: Break Everything
+    needs: trust_process
+    runs-on: ubuntu-latest
+    steps:
+      - name: The inevitable plot twist
+        run: |
+          echo 'Error: Task unexpectedly became a learning opportunity.'
+          exit 1
+
+  google_the_error:
+    name: Google the Error
+    needs: break_everything
+    if: ${{ !cancelled() && needs.break_everything.result == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: The ancient debugging technique
+        run: echo 'Search result found. Stack Overflow saved the day.'
+
+  linkedin_expert:
+    name: 'Update LinkedIn: AI Expert'
+    needs: google_the_error
+    if: ${{ !cancelled() && needs.google_the_error.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Career progression unlocked
+        run: "echo 'Achievement unlocked: AI Expert. Endorsements welcome.'"
