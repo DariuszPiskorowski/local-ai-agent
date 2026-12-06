@@ -34,40 +34,38 @@ jobs:
       - name: Maximum vibes
         run: echo 'Code quality measured in vibes. Confidence at 100%.'
 
-  # --- Trzy joby równolegle: jedna kolumna w grafie ---
-
-  trust_process:
-    name: Trust the Process
+  # Trzy klocki w jednej ramce, wykonywane kolejno: Trust -> Break -> Google
+  chaos:
+    name: ${{ matrix.name }}
     needs: vibe_code
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false   # błąd w Break nie anuluje Google
+      max-parallel: 1    # jeden po drugim, w kolejności z listy
+      matrix:
+        include:
+          - name: Trust the Process
+            message: 'No further questions. Surely this is fine.'
+            exit_code: 0
+          - name: Break Everything
+            message: 'Error: Task unexpectedly became a learning opportunity.'
+            exit_code: 1
+          - name: Google the Error
+            message: 'Search result found. Stack Overflow saved the day.'
+            exit_code: 0
     steps:
-      - name: Unreasonable optimism
-        run: echo 'No further questions. Surely this is fine.'
-
-  break_everything:
-    name: Break Everything
-    needs: vibe_code
-    runs-on: ubuntu-latest
-    steps:
-      - name: The inevitable plot twist
+      - name: ${{ matrix.name }}
+        env:
+          MESSAGE: ${{ matrix.message }}
+          EXIT_CODE: ${{ matrix.exit_code }}
         run: |
-          echo 'Error: Task unexpectedly became a learning opportunity.'
-          exit 1
-
-  google_the_error:
-    name: Google the Error
-    needs: vibe_code
-    runs-on: ubuntu-latest
-    steps:
-      - name: The ancient debugging technique
-        run: echo 'Search result found. Stack Overflow saved the day.'
-
-  # --- Zbiera wszystkie trzy, odpala się mimo błędu ---
+          echo "$MESSAGE"
+          exit "$EXIT_CODE"
 
   linkedin_expert:
     name: 'Update LinkedIn: AI Expert'
-    needs: [trust_process, break_everything, google_the_error]
-    if: ${{ !cancelled() && needs.trust_process.result == 'success' && needs.break_everything.result == 'failure' && needs.google_the_error.result == 'success' }}
+    needs: chaos
+    if: ${{ !cancelled() }}   # odpala się mimo czerwonego Break Everything
     runs-on: ubuntu-latest
     steps:
       - name: Career progression unlocked
