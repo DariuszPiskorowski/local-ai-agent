@@ -35,7 +35,7 @@ jobs:
         run: echo 'Code quality measured in vibes. Confidence at 100%.'
 
   # Trzy klocki w jednej ramce, wykonywane kolejno: Trust -> Break -> Google
-  chaos:
+  chaos_loop:
     name: ${{ matrix.label }}
     needs: vibe_code
     runs-on: ubuntu-latest
@@ -64,7 +64,7 @@ jobs:
 
   linkedin_expert:
     name: 'Update LinkedIn: AI Expert'
-    needs: chaos
+    needs: chaos_loop
     if: ${{ !cancelled() }}   # odpala się mimo czerwonego Break Everything
     runs-on: ubuntu-latest
     steps:
