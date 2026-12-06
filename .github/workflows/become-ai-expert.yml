@@ -34,6 +34,8 @@ jobs:
       - name: Maximum vibes
         run: echo 'Code quality measured in vibes. Confidence at 100%.'
 
+  # --- Trzy joby równolegle: jedna kolumna w grafie ---
+
   trust_process:
     name: Trust the Process
     needs: vibe_code
@@ -44,7 +46,7 @@ jobs:
 
   break_everything:
     name: Break Everything
-    needs: trust_process
+    needs: vibe_code
     runs-on: ubuntu-latest
     steps:
       - name: The inevitable plot twist
@@ -54,17 +56,18 @@ jobs:
 
   google_the_error:
     name: Google the Error
-    needs: break_everything
-    if: ${{ !cancelled() && needs.break_everything.result == 'failure' }}
+    needs: vibe_code
     runs-on: ubuntu-latest
     steps:
       - name: The ancient debugging technique
         run: echo 'Search result found. Stack Overflow saved the day.'
 
+  # --- Zbiera wszystkie trzy, odpala się mimo błędu ---
+
   linkedin_expert:
     name: 'Update LinkedIn: AI Expert'
-    needs: google_the_error
-    if: ${{ !cancelled() && needs.google_the_error.result == 'success' }}
+    needs: [trust_process, break_everything, google_the_error]
+    if: ${{ !cancelled() && needs.trust_process.result == 'success' && needs.break_everything.result == 'failure' && needs.google_the_error.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Career progression unlocked
