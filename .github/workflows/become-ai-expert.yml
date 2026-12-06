@@ -36,7 +36,7 @@ jobs:
 
   # Trzy klocki w jednej ramce, wykonywane kolejno: Trust -> Break -> Google
   chaos:
-    name: ${{ matrix.name }}
+    name: ${{ matrix.label }}
     needs: vibe_code
     runs-on: ubuntu-latest
     strategy:
@@ -44,17 +44,17 @@ jobs:
       max-parallel: 1    # jeden po drugim, w kolejności z listy
       matrix:
         include:
-          - name: Trust the Process
+          - label: '  Trust the Process'
             message: 'No further questions. Surely this is fine.'
             exit_code: 0
-          - name: Break Everything
+          - label: ' Break Everything'
             message: 'Error: Task unexpectedly became a learning opportunity.'
             exit_code: 1
-          - name: Google the Error
+          - label: 'Google the Error'
             message: 'Search result found. Stack Overflow saved the day.'
             exit_code: 0
     steps:
-      - name: ${{ matrix.name }}
+      - name: Run
         env:
           MESSAGE: ${{ matrix.message }}
           EXIT_CODE: ${{ matrix.exit_code }}
